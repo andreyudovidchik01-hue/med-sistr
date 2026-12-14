@@ -41,13 +41,13 @@
         height: 100%;
         z-index: -2;
         opacity: 0.05;
-        background-image: 
+        background-image:
             repeating-linear-gradient(45deg, transparent, transparent 20px, var(--ornament-red) 20px, var(--ornament-red) 22px),
             repeating-linear-gradient(-45deg, transparent, transparent 20px, var(--ornament-gray) 20px, var(--ornament-gray) 22px);
         pointer-events: none;
     }
 
-    /* Размытые фоновые изображения */
+    /* Размытый динамический фон */
     .blurred-bg {
         position: fixed;
         top: 0;
@@ -137,9 +137,6 @@
     .heroine-card:nth-child(even) {
         border-left: none;
         border-right: 6px solid var(--belarus-red);
-    }
-
-    .heroine-card:nth-child(even) {
         grid-template-columns: 1.6fr 1fr;
     }
 
@@ -149,37 +146,35 @@
 
     .heroine-visual {
         position: relative;
-        min-height: 400px;
+        min-height: 420px;
         background-size: cover;
         background-position: center;
-        filter: grayscale(100%) contrast(1.1);
-        transition: filter 0.5s ease;
+        filter: blur(2px) grayscale(100%) contrast(1.1);
+        transition: filter 0.5s ease, transform 0.5s ease;
         display: flex;
         align-items: flex-end;
         justify-content: center;
     }
 
     .heroine-card:hover .heroine-visual {
-        filter: grayscale(30%) sepia(20%) contrast(1.1);
+        filter: blur(0) grayscale(20%) sepia(10%);
+        transform: scale(1.02);
     }
 
-    /* Портретные размытые фоны */
+    /* Реальные фото */
     .visual-gnarovskaya {
-        background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="400" height="500"><rect width="400" height="500" fill="%23d4c4b0"/><circle cx="200" cy="180" r="80" fill="%236b5a4a"/><path d="M100 500 Q200 300 300 500" fill="%234a3f35"/></svg>');
+        background-image: url('gnarovskaya.jpg');
         background-color: #cbbba8;
-        background-blend-mode: multiply;
     }
 
     .visual-tusnolobova {
-        background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="400" height="500"><rect width="400" height="500" fill="%23bfb5a8"/><circle cx="200" cy="180" r="80" fill="%235a5148"/><path d="M100 500 Q200 300 300 500" fill="%233d3832"/></svg>');
+        background-image: url('tusnolobova.jpg');
         background-color: #b8aea0;
-        background-blend-mode: multiply;
     }
 
     .visual-garachuk {
-        background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="400" height="500"><rect width="400" height="500" fill="%23c8beb0"/><circle cx="200" cy="180" r="80" fill="%235f564c"/><path d="M100 500 Q200 300 300 500" fill="%233f3a34"/></svg>');
+        background-image: url('garachuk.jpg');
         background-color: #beb4a6;
-        background-blend-mode: multiply;
     }
 
     .heroine-visual::after {
@@ -396,7 +391,7 @@
             order: 0;
         }
         .heroine-visual {
-            min-height: 300px;
+            min-height: 320px;
         }
         .heroine-info {
             padding: 30px 25px;
@@ -576,17 +571,17 @@
     const blurredBg = document.getElementById('blurredBg');
     const cards = document.querySelectorAll('.heroine-card');
 
-    const gradients = [
-        'radial-gradient(circle at 20% 30%, rgba(166,28,28,0.25), transparent 60%), radial-gradient(circle at 80% 70%, rgba(196,154,69,0.2), transparent 60%)',
-        'radial-gradient(circle at 70% 20%, rgba(166,28,28,0.2), transparent 60%), radial-gradient(circle at 30% 80%, rgba(196,154,69,0.25), transparent 60%)',
-        'radial-gradient(circle at 50% 50%, rgba(166,28,28,0.22), transparent 65%), radial-gradient(circle at 10% 90%, rgba(196,154,69,0.18), transparent 60%)'
+    const backgrounds = [
+        "url('gnarovskaya.jpg')",
+        "url('tusnolobova.jpg')",
+        "url('garachuk.jpg')"
     ];
 
-    blurredBg.style.backgroundImage = gradients[0];
+    blurredBg.style.backgroundImage = backgrounds[0];
 
     cards.forEach((card, index) => {
         card.addEventListener('mouseenter', () => {
-            blurredBg.style.backgroundImage = gradients[index % gradients.length];
+            blurredBg.style.backgroundImage = backgrounds[index % backgrounds.length];
         });
     });
 </script>
