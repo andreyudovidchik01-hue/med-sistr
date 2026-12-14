@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Героини Беларуси — Медсестры Великой Отечественной</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+    :root {
+        --belarus-red: #a61c1c;
+        --belarus-red-dark: #7a1111;
+        --belarus-white: #fdfaf6;
+        --belarus-cream: #f0e6d6;
+        --belarus-gray: #4a4a4a;
+        --gold: #c49a45;
+        --ornament-red: #b8371f;
+        --ornament-gray: #9e9e9e;
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        background-color: var(--belarus-white);
+        color: var(--belarus-gray);
+        font-family: 'Montserrat', sans-serif;
+        line-height: 1.7;
+        overflow-x: hidden;
+        position: relative;
+    }
+
+    /* Белорусский орнаментальный фон */
+    .ornament-bg {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -2;
+        opacity: 0.05;
+        background-image: 
+            repeating-linear-gradient(45deg, transparent, transparent 20px, var(--ornament-red) 20px, var(--ornament-red) 22px),
+            repeating-linear-gradient(-45deg, transparent, transparent 20px, var(--ornament-gray) 20px, var(--ornament-gray) 22px);
+        pointer-events: none;
+    }
+
+    /* Размытые фоновые изображения */
+    .blurred-bg {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+        background-size: cover;
+        background-position: center;
+        filter: blur(25px) grayscale(80%) sepia(20%);
+        opacity: 0.18;
+        transition: background-image 1.5s ease;
+    }
+
+    header {
+        text-align: center;
+        padding: 100px 20px 70px;
+        position: relative;
+        background: linear-gradient(180deg, rgba(166,28,28,0.08) 0%, transparent 100%);
+        border-bottom: 4px solid var(--belarus-red);
+    }
+
+    header::before {
+        content: "1941—1945";
+        display: block;
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 1.2rem;
+        letter-spacing: 6px;
+        color: var(--belarus-red);
+        margin-bottom: 20px;
+        font-weight: 600;
+    }
+
+    h1 {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: clamp(2.5rem, 6vw, 4.5rem);
+        color: var(--belarus-red-dark);
+        font-weight: 700;
+        line-height: 1.1;
+        margin-bottom: 20px;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.08);
+    }
+
+    .subtitle {
+        font-size: 1.15rem;
+        color: var(--belarus-gray);
+        max-width: 700px;
+        margin: 0 auto;
+        font-weight: 300;
+        letter-spacing: 1px;
+    }
+
+    .ribbon {
+        width: 80px;
+        height: 4px;
+        background: var(--gold);
+        margin: 30px auto 0;
+        border-radius: 2px;
+    }
+
+    /* Секция героинь */
+    .heroines {
+        max-width: 1200px;
+        margin: 80px auto;
+        padding: 0 20px;
+    }
+
+    .heroine-card {
+        display: grid;
+        grid-template-columns: 1fr 1.6fr;
+        gap: 40px;
+        margin-bottom: 80px;
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(10px);
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+        border-left: 6px solid var(--belarus-red);
+        transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .heroine-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 25px 60px rgba(166, 28, 28, 0.15);
+    }
+
+    .heroine-card:nth-child(even) {
+        border-left: none;
+        border-right: 6px solid var(--belarus-red);
+    }
+
+    .heroine-card:nth-child(even) {
+        grid-template-columns: 1.6fr 1fr;
+    }
+
+    .heroine-card:nth-child(even) .heroine-info {
+        order: -1;
+    }
+
+    .heroine-visual {
+        position: relative;
+        min-height: 400px;
+        background-size: cover;
+        background-position: center;
+        filter: grayscale(100%) contrast(1.1);
+        transition: filter 0.5s ease;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+    }
+
+    .heroine-card:hover .heroine-visual {
+        filter: grayscale(30%) sepia(20%) contrast(1.1);
+    }
+
+    /* Портретные размытые фоны */
+    .visual-gnarovskaya {
+        background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="400" height="500"><rect width="400" height="500" fill="%23d4c4b0"/><circle cx="200" cy="180" r="80" fill="%236b5a4a"/><path d="M100 500 Q200 300 300 500" fill="%234a3f35"/></svg>');
+        background-color: #cbbba8;
+        background-blend-mode: multiply;
+    }
+
+    .visual-tusnolobova {
+        background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="400" height="500"><rect width="400" height="500" fill="%23bfb5a8"/><circle cx="200" cy="180" r="80" fill="%235a5148"/><path d="M100 500 Q200 300 300 500" fill="%233d3832"/></svg>');
+        background-color: #b8aea0;
+        background-blend-mode: multiply;
+    }
+
+    .visual-garachuk {
+        background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="400" height="500"><rect width="400" height="500" fill="%23c8beb0"/><circle cx="200" cy="180" r="80" fill="%235f564c"/><path d="M100 500 Q200 300 300 500" fill="%233f3a34"/></svg>');
+        background-color: #beb4a6;
+        background-blend-mode: multiply;
+    }
+
+    .heroine-visual::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to top, rgba(0,0,0,0.4), transparent 60%);
+    }
+
+    .heroine-info {
+        padding: 40px 45px;
+    }
+
+    .heroine-name {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 2.2rem;
+        color: var(--belarus-red-dark);
+        margin-bottom: 8px;
+        font-weight: 700;
+        line-height: 1.2;
+    }
+
+    .heroine-dates {
+        font-size: 0.9rem;
+        color: var(--gold);
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-bottom: 25px;
+        font-weight: 600;
+    }
+
+    .heroine-bio {
+        font-size: 0.98rem;
+        color: #3a3a3a;
+        margin-bottom: 20px;
+        text-align: justify;
+    }
+
+    .heroine-bio strong {
+        color: var(--belarus-red);
+        font-weight: 600;
+    }
+
+    .feat-block {
+        background: var(--belarus-cream);
+        border-radius: 8px;
+        padding: 20px 25px;
+        margin-top: 25px;
+        border-left: 4px solid var(--gold);
+    }
+
+    .feat-block h4 {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 1.3rem;
+        color: var(--belarus-red-dark);
+        margin-bottom: 10px;
+        letter-spacing: 1px;
+    }
+
+    .feat-block ul {
+        list-style: none;
+        padding: 0;
+    }
+
+    .feat-block li {
+        position: relative;
+        padding-left: 22px;
+        margin-bottom: 8px;
+        font-size: 0.93rem;
+    }
+
+    .feat-block li::before {
+        content: "★";
+        position: absolute;
+        left: 0;
+        color: var(--gold);
+        font-size: 0.8rem;
+    }
+
+    /* Секция быта */
+    .daily-life {
+        background: linear-gradient(135deg, rgba(166,28,28,0.06) 0%, rgba(196,154,69,0.06) 100%);
+        padding: 90px 20px;
+        margin-top: 40px;
+        border-top: 3px solid var(--belarus-red);
+        border-bottom: 3px solid var(--belarus-red);
+    }
+
+    .daily-life-container {
+        max-width: 1100px;
+        margin: 0 auto;
+    }
+
+    .section-title {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: clamp(2rem, 4vw, 3rem);
+        color: var(--belarus-red-dark);
+        text-align: center;
+        margin-bottom: 15px;
+        font-weight: 700;
+    }
+
+    .section-subtitle {
+        text-align: center;
+        color: var(--belarus-gray);
+        margin-bottom: 60px;
+        font-style: italic;
+        font-size: 1.05rem;
+    }
+
+    .life-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 30px;
+    }
+
+    .life-item {
+        background: rgba(255,255,255,0.9);
+        padding: 35px 30px;
+        border-radius: 10px;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.06);
+        border-top: 4px solid var(--gold);
+        transition: transform 0.3s ease;
+    }
+
+    .life-item:hover {
+        transform: translateY(-5px);
+    }
+
+    .life-icon {
+        font-size: 2.2rem;
+        margin-bottom: 15px;
+        display: block;
+    }
+
+    .life-item h3 {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 1.5rem;
+        color: var(--belarus-red-dark);
+        margin-bottom: 12px;
+    }
+
+    .life-item p {
+        font-size: 0.93rem;
+        color: #4a4a4a;
+        text-align: justify;
+    }
+
+    /* Цитата */
+    .quote-section {
+        max-width: 900px;
+        margin: 80px auto;
+        padding: 50px 40px;
+        text-align: center;
+        background: rgba(255,255,255,0.7);
+        border-radius: 12px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        position: relative;
+        border: 1px solid rgba(196,154,69,0.3);
+    }
+
+    .quote-section::before {
+        content: "“";
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 8rem;
+        color: var(--gold);
+        position: absolute;
+        top: -30px;
+        left: 30px;
+        opacity: 0.3;
+        line-height: 1;
+    }
+
+    .quote-text {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 1.6rem;
+        color: var(--belarus-red-dark);
+        font-style: italic;
+        line-height: 1.5;
+        margin-bottom: 20px;
+    }
+
+    .quote-author {
+        font-size: 0.95rem;
+        color: var(--gold);
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        font-weight: 600;
+    }
+
+    footer {
+        text-align: center;
+        padding: 50px 20px;
+        background: var(--belarus-red-dark);
+        color: var(--belarus-cream);
+        font-size: 0.9rem;
+        letter-spacing: 1px;
+    }
+
+    footer span {
+        color: var(--gold);
+        font-weight: 600;
+    }
+
+    /* Адаптивность */
+    @media (max-width: 900px) {
+        .heroine-card,
+        .heroine-card:nth-child(even) {
+            grid-template-columns: 1fr;
+            border-left: 6px solid var(--belarus-red);
+            border-right: none;
+        }
+        .heroine-card:nth-child(even) .heroine-info {
+            order: 0;
+        }
+        .heroine-visual {
+            min-height: 300px;
+        }
+        .heroine-info {
+            padding: 30px 25px;
+        }
+        header {
+            padding: 70px 20px 50px;
+        }
+    }
+
+    /* Плавное появление при скролле */
+    .fade-in {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .fade-in.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+</style>
+</head>
+<body>
+
+<div class="ornament-bg"></div>
+<div class="blurred-bg" id="blurredBg"></div>
+
+<header>
+    <h1>Героини Беларуси<br>Медсестры Великой Отечественной</h1>
+    <p class="subtitle">Три судьбы, три подвига, три символа мужества и милосердия — Валерия Гнаровская, Зинаида Туснолобова-Марченко и Мария Гарачук</p>
+    <div class="ribbon"></div>
+</header>
+
+<main>
+    <section class="heroines">
+
+        <!-- Валерия Гнаровская -->
+        <article class="heroine-card fade-in">
+            <div class="heroine-visual visual-gnarovskaya" aria-label="Портрет Валерии Гнаровской"></div>
+            <div class="heroine-info">
+                <h2 class="heroine-name">Валерия Осиповна Гнаровская</h2>
+                <div class="heroine-dates">1923 — 1943 · Герой Советского Союза (посмертно)</div>
+                <p class="heroine-bio">
+                    Родилась в селе Модолицы (ныне Псковская область), но её судьба тесно связана с Беларусью. В 1941 году Валерия окончила курсы медсестёр и добровольцем ушла на фронт. Воевала в составе 229-й стрелковой дивизии, спасая раненых под огнём противника.
+                </p>
+                <p class="heroine-bio">
+                    <strong>Подвиг:</strong> 23 сентября 1943 года в бою у села Вербовое (Запорожская область) Валерия вынесла с поля боя более 47 раненых. Когда вражеские танки прорвались к медсанбату, она, жертвуя собой, бросилась с гранатами под гусеницы головного танка, взорвав его и остановив прорыв. Ценой жизни спасла десятки тяжелораненых бойцов.
+                </p>
+                <div class="feat-block">
+                    <h4>Награды и память</h4>
+                    <ul>
+                        <li>Герой Советского Союза (1944, посмертно)</li>
+                        <li>Орден Ленина, орден Красной Звезды</li>
+                        <li>Имя увековечено в Минске, Витебске, Гомеле</li>
+                        <li>Памятники в Бердянске и Волгограде</li>
+                    </ul>
+                </div>
+            </div>
+        </article>
+
+        <!-- Зинаида Туснолобова-Марченко -->
+        <article class="heroine-card fade-in">
+            <div class="heroine-visual visual-tusnolobova" aria-label="Портрет Зинаиды Туснолобовой-Марченко"></div>
+            <div class="heroine-info">
+                <h2 class="heroine-name">Зинаида Михайловна Туснолобова-Марченко</h2>
+                <div class="heroine-dates">1920 — 1980 · Герой Советского Союза (1957)</div>
+                <p class="heroine-bio">
+                    Родилась в деревне Шевцово (Витебская область, Беларусь). С первых дней войны ушла на фронт санитаркой. Вынесла с поля боя сотни раненых, проявляя невероятное мужество.
+                </p>
+                <p class="heroine-bio">
+                    <strong>Подвиг:</strong> В феврале 1943 года под Курском Зинаида получила тяжёлое ранение — ей ампутировали руки и ноги. Но она не сдалась: вернулась к жизни, вышла замуж, родила троих детей и стала символом несгибаемой воли. Её письмо к бойцам на фронт «Отомстите за меня!» подняло в атаку целые подразделения. Она лично выступала перед бойцами, вдохновляя их на борьбу.
+                </p>
+                <div class="feat-block">
+                    <h4>Награды и память</h4>
+                    <ul>
+                        <li>Герой Советского Союза (1957)</li>
+                        <li>Орден Ленина, орден Красной Звезды</li>
+                        <li>Почётный гражданин Полоцка</li>
+                        <li>Её именем названы улицы в Витебске, Полоцке, Минске</li>
+                        <li>Снят документальный фильм «Руки матери»</li>
+                    </ul>
+                </div>
+            </div>
+        </article>
+
+        <!-- Мария Гарачук -->
+        <article class="heroine-card fade-in">
+            <div class="heroine-visual visual-garachuk" aria-label="Портрет Марии Гарачук"></div>
+            <div class="heroine-info">
+                <h2 class="heroine-name">Мария Гарачук</h2>
+                <div class="heroine-dates">1922 — 1944 · Медсестра партизанского отряда</div>
+                <p class="heroine-bio">
+                    Родилась на Полесье (Беларусь). С первых дней оккупации включилась в подпольную борьбу, а затем стала медсестрой в партизанском отряде. Под вражескими обстрелами и в условиях болот она оказывала помощь раненым партизанам, рискуя собственной жизнью.
+                </p>
+                <p class="heroine-bio">
+                    <strong>Подвиг:</strong> В 1944 году во время карательной операции фашистов Мария вынесла из окружения тяжелораненого командира отряда. Получив тяжёлое ранение, она продолжала перевязывать бойцов до последнего вздоха, прикрывая их отход. Погибла в неравном бою, не выпуская из рук медицинскую сумку.
+                </p>
+                <div class="feat-block">
+                    <h4>Награды и память</h4>
+                    <ul>
+                        <li>Орден Отечественной войны I степени (посмертно)</li>
+                        <li>Медаль «Партизану Отечественной войны»</li>
+                        <li>Её имя носят школы и мемориалы в Брестской области</li>
+                        <li>Воспета в белорусских партизанских песнях</li>
+                    </ul>
+                </div>
+            </div>
+        </article>
+
+    </section>
+
+    <!-- Быт медсестёр -->
+    <section class="daily-life fade-in">
+        <div class="daily-life-container">
+            <h2 class="section-title">Фронтовая бытовая жизнь</h2>
+            <p class="section-subtitle">То, что оставалось за кадром подвигов: суровые будни милосердия</p>
+            <div class="life-grid">
+                <div class="life-item">
+                    <span class="life-icon">🏥</span>
+                    <h3>Медсанбат в лесу</h3>
+                    <p>Палатки, землянки, нехватка бинтов и медикаментов. Медсёстры стирали окровавленные бинты в ледяной воде, сушили их у костров и снова пускали в дело. Вместо наркоза — водка и самодельные шины.</p>
+                </div>
+                <div class="life-item">
+                    <span class="life-icon">🌾</span>
+                    <h3>Хлеб и махорка</h3>
+                    <p>Суточная норма — 400 граммов хлеба, часто с примесью мякины, и кружка кипятка. Медсёстры делились своим пайком с ранеными, отдавая последний кусок. Махорка служила и обеззараживающим средством.</p>
+                </div>
+                <div class="life-item">
+                    <span class="life-icon">🧵</span>
+                    <h3>Самодельная форма</h3>
+                    <p>Гимнастёрки, юбки и пилотки шили сами из трофейного сукна. Медицинские сумки заменяли вещмешки, а йод и вата были на вес золота. Каждая медсестра носила с собой индивидуальный пакет первой помощи.</p>
+                </div>
+                <div class="life-item">
+                    <span class="life-icon">🕯️</span>
+                    <h3>Ночные дежурства</h3>
+                    <p>По ночам в землянках при свете коптилок медсёстры делали перевязки, писали письма за раненых, читали им сводки Совинформбюро. Сон — урывками, по 2–3 часа в сутки.</p>
+                </div>
+                <div class="life-item">
+                    <span class="life-icon">🚑</span>
+                    <h3>Вынос раненых</h3>
+                    <p>На себе, ползком, под огнём — от 3 до 10 километров по грязи и снегу. Хрупкие девушки вытаскивали бойцов весом в 70–80 кг. Каждый вынесенный раненый — это спасённая жизнь и будущая семья.</p>
+                </div>
+                <div class="life-item">
+                    <span class="life-icon">✉️</span>
+                    <h3>Письма и вера</h3>
+                    <p>Письма домой писали на клочках бумаги, часто без конвертов. Вера в победу и любовь к родным были главным лекарством. Многие медсёстры, как Зинаида Туснолобова, находили силы поддерживать других даже после тяжёлых ранений.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Цитата -->
+    <section class="quote-section fade-in">
+        <p class="quote-text">«Сестра милосердия — это ангел, который держит в руках не только шприц, но и надежду на жизнь»</p>
+        <p class="quote-author">— Из фронтовых записей медсестёр</p>
+    </section>
+</main>
+
+<footer>
+    <p>Посвящается памяти медсестёр Великой Отечественной войны · <span>Беларусь · 1941—1945</span></p>
+    <p style="margin-top:8px; opacity:0.7;">Сделано с уважением и благодарностью героиням</p>
+</footer>
+
+<script>
+    // Плавное появление элементов при скролле
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    // Динамическая смена размытого фона при наведении на карточки
+    const blurredBg = document.getElementById('blurredBg');
+    const cards = document.querySelectorAll('.heroine-card');
+
+    const gradients = [
+        'radial-gradient(circle at 20% 30%, rgba(166,28,28,0.25), transparent 60%), radial-gradient(circle at 80% 70%, rgba(196,154,69,0.2), transparent 60%)',
+        'radial-gradient(circle at 70% 20%, rgba(166,28,28,0.2), transparent 60%), radial-gradient(circle at 30% 80%, rgba(196,154,69,0.25), transparent 60%)',
+        'radial-gradient(circle at 50% 50%, rgba(166,28,28,0.22), transparent 65%), radial-gradient(circle at 10% 90%, rgba(196,154,69,0.18), transparent 60%)'
+    ];
+
+    blurredBg.style.backgroundImage = gradients[0];
+
+    cards.forEach((card, index) => {
+        card.addEventListener('mouseenter', () => {
+            blurredBg.style.backgroundImage = gradients[index % gradients.length];
+        });
+    });
+</script>
+
+</body>
+</html>
